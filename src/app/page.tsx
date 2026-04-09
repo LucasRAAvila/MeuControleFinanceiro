@@ -1,66 +1,70 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import { getDashboardMetrics } from './actions/transaction';
+import { getAccounts } from './actions/account';
+import { formatCurrency } from '@/lib/utils';
+import TransactionForm from '@/components/TransactionForm';
+import TransactionsList from '@/components/TransactionsList';
+import MonthFilter from '@/components/MonthFilter';
+import ExpensesSummary from '@/components/ExpensesSummary';
 
-export default function Home() {
+import { getCategoryTree } from './actions/category';
+
+export default async function Home(props: { searchParams: Promise<{ [key: string]: string | undefined }> }) {
+  const searchParams = await props.searchParams;
+  const monthParam = searchParams?.month;
+  const yearParam = searchParams?.year;
+
+  const now = new Date();
+  const month = monthParam ? parseInt(monthParam, 10) : now.getMonth() + 1;
+  const year = yearParam ? parseInt(yearParam, 10) : now.getFullYear();
+
+  const metrics = await getDashboardMetrics(month, year);
+  const accounts = await getAccounts();
+  const categories = await getCategoryTree();
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="container animate-fade-in" style={{ padding: '2rem 1.5rem', maxWidth: '800px' }}>
+      <header style={{ marginBottom: '3rem', textAlign: 'center' }}>
+        <h1 className="text-gradient" style={{ fontSize: '2.5rem', fontWeight: 800, letterSpacing: '-0.025em', marginBottom: '0.5rem' }}>
+          Meu Controle Financeiro
+        </h1>
+        <p style={{ color: 'var(--foreground-muted)' }}>
+          Acompanhamento inteligente de gastos.
+        </p>
+      </header>
+
+      <MonthFilter />
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem' }}>
+        <div className="card">
+          <h2 style={{ fontSize: '1rem', color: 'var(--foreground-muted)', marginBottom: '0.5rem' }}>Saldo Total</h2>
+          <p style={{ fontSize: '2rem', fontWeight: 700 }}>{formatCurrency(metrics.totalBalance)}</p>
+        </div>
+        
+        <div className="card">
+          <h2 style={{ fontSize: '1rem', color: 'var(--foreground-muted)', marginBottom: '0.5rem' }}>Receitas</h2>
+          <p style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--success)' }}>
+            {formatCurrency(metrics.totalIncome)}
           </p>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="card">
+          <h2 style={{ fontSize: '1rem', color: 'var(--foreground-muted)', marginBottom: '0.5rem' }}>Despesas</h2>
+          <p style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--danger)' }}>
+            {formatCurrency(metrics.totalExpense)}
+          </p>
         </div>
-      </main>
-    </div>
+      </div>
+
+      <ExpensesSummary 
+        expensesByCategory={metrics.expensesByCategory} 
+        totalExpense={metrics.totalExpense} 
+      />
+
+      {accounts.length > 0 && (
+        <TransactionForm accounts={accounts} categories={categories} />
+      )}
+
+      <TransactionsList transactions={metrics.transactions} categories={categories} />
+    </main>
   );
 }
