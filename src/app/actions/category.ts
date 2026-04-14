@@ -14,15 +14,15 @@ export async function getCategoryTree() {
   return categories;
 }
 
-export async function createCategoryGroup(name: string, color: string) {
+export async function createCategoryGroup(name: string, color: string, limitPercentage: number = 0) {
   const group = await prisma.category.create({
-    data: { name, color }
+    data: { name, color, limitPercentage }
   });
   revalidatePath('/categorias');
   return group;
 }
 
-export async function createSubCategory(name: string, parentId: string) {
+export async function createSubCategory(name: string, parentId: string, limitPercentage: number = 0) {
   // A subcategoria herda a cor do pai
   const parent = await prisma.category.findUnique({ where: { id: parentId } });
   
@@ -30,7 +30,8 @@ export async function createSubCategory(name: string, parentId: string) {
     data: { 
       name, 
       color: parent?.color || '#cccccc',
-      parentId 
+      parentId,
+      limitPercentage
     }
   });
   revalidatePath('/categorias');

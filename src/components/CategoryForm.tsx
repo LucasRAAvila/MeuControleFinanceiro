@@ -8,6 +8,7 @@ export default function CategoryForm({ groups }: { groups: any[] }) {
   const [name, setName] = useState('');
   const [parentId, setParentId] = useState(groups.length > 0 ? groups[0].id : '');
   const [color, setColor] = useState('#8b5cf6');
+  const [limitPercentage, setLimitPercentage] = useState<number | ''>('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -16,13 +17,15 @@ export default function CategoryForm({ groups }: { groups: any[] }) {
 
     setIsSubmitting(true);
     try {
+      const percentage = limitPercentage ? Number(limitPercentage) : 0;
       if (isGroup) {
-        await createCategoryGroup(name, color);
+        await createCategoryGroup(name, color, percentage);
       } else {
         if (!parentId) return;
-        await createSubCategory(name, parentId);
+        await createSubCategory(name, parentId, percentage);
       }
       setName('');
+      setLimitPercentage('');
     } finally {
       setIsSubmitting(false);
     }
@@ -78,6 +81,21 @@ export default function CategoryForm({ groups }: { groups: any[] }) {
             ))}
           </select>
         )}
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'var(--background)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', padding: '0 0.75rem' }}>
+          <input 
+            type="number" 
+            placeholder="Limite (%)"
+            value={limitPercentage}
+            onChange={e => setLimitPercentage(e.target.value === '' ? '' : Number(e.target.value))}
+            min="0"
+            max="100"
+            step="0.1"
+            style={{ width: '100px', padding: '0.75rem 0', border: 'none', background: 'transparent', color: 'var(--foreground)', outline: 'none' }}
+            title="Limite em porcentagem (%) para o dashboard (Referência)"
+          />
+          <span style={{ color: 'var(--foreground-muted)' }}>%</span>
+        </div>
       </div>
 
       <button 

@@ -7,6 +7,7 @@ import MonthFilter from '@/components/MonthFilter';
 import ExpensesSummary from '@/components/ExpensesSummary';
 
 import { getCategoryTree } from './actions/category';
+import SavingsBoxList from '@/components/SavingsBoxList';
 
 export default async function Home(props: { searchParams: Promise<{ [key: string]: string | undefined }> }) {
   const searchParams = await props.searchParams;
@@ -36,8 +37,15 @@ export default async function Home(props: { searchParams: Promise<{ [key: string
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem' }}>
         <div className="card">
-          <h2 style={{ fontSize: '1rem', color: 'var(--foreground-muted)', marginBottom: '0.5rem' }}>Saldo Total</h2>
+          <h2 style={{ fontSize: '1rem', color: 'var(--foreground-muted)', marginBottom: '0.5rem' }}>Saldo em Contas</h2>
           <p style={{ fontSize: '2rem', fontWeight: 700 }}>{formatCurrency(metrics.totalBalance)}</p>
+        </div>
+
+        <div className="card" style={{ borderTop: '4px solid var(--primary)' }}>
+          <h2 style={{ fontSize: '1rem', color: 'var(--foreground-muted)', marginBottom: '0.5rem' }}>Saldo em Caixinhas</h2>
+          <p style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--primary)' }}>
+            {formatCurrency(metrics.savingsTotalBalance)}
+          </p>
         </div>
         
         <div className="card">
@@ -55,9 +63,12 @@ export default async function Home(props: { searchParams: Promise<{ [key: string
         </div>
       </div>
 
+      <SavingsBoxList boxes={metrics.savingsBoxes} accounts={accounts} />
+
       <ExpensesSummary 
         expensesByCategory={metrics.expensesByCategory} 
         totalExpense={metrics.totalExpense} 
+        totalIncome={metrics.totalIncome}
       />
 
       {accounts.length > 0 && (

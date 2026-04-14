@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -26,22 +26,24 @@ model Account {
   user      User     @relation(fields: [userId], references: [id])
   
   transactions Transaction[]
+  savingsTransactions SavingsBoxTransaction[]
   
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
 
 model Category {
-  id        String   @id @default(cuid())
-  name      String
-  color     String?
-  icon      String?
+  id              String   @id @default(cuid())
+  name            String
+  color           String?
+  icon            String?
+  limitPercentage Float?   @default(0)
 
-  parentId  String?
-  parent    Category?  @relation("SubCategories", fields: [parentId], references: [id])
-  children  Category[] @relation("SubCategories")
+  parentId        String?
+  parent          Category?  @relation("SubCategories", fields: [parentId], references: [id])
+  children        Category[] @relation("SubCategories")
 
-  transactions Transaction[]
+  transactions    Transaction[]
 }
 
 model Transaction {
@@ -75,6 +77,36 @@ model FixedExpense {
   
   transactions Transaction[]
   
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SavingsBox {
+  id          String   @id @default(cuid())
+  name        String
+  balance     Float    @default(0)
+  target      Float?   // opcional: meta da caixinha
+  color       String?
+
+  transactions SavingsBoxTransaction[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SavingsBoxTransaction {
+  id          String   @id @default(cuid())
+  amount      Float
+  type        String   // "DEPOSIT" | "WITHDRAW"
+  description String?
+  date        DateTime @default(now())
+
+  savingsBoxId String
+  savingsBox   SavingsBox @relation(fields: [savingsBoxId], references: [id], onDelete: Cascade)
+
+  accountId    String?
+  account      Account? @relation(fields: [accountId], references: [id])
+
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }

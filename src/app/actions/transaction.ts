@@ -116,27 +116,30 @@ export async function getDashboardMetrics(month?: number, year?: number) {
     .reduce((acc, t) => acc + t.amount, 0);
 
   // Mapeamento de grupos de despesas
-  const expenseMap: Record<string, { id: string; name: string; color: string; amount: number }> = {};
+  const expenseMap: Record<string, { id: string; name: string; color: string; amount: number; limitPercentage: number }> = {};
   
   transactions.filter(t => t.type === 'EXPENSE').forEach(t => {
     let groupPrefix = 'Outros';
     let groupColor = '#6b7280';
     let groupId = 'other';
+    let groupLimit = 0;
 
     if (t.category) {
       if (t.category.parent) {
         groupId = t.category.parent.id;
         groupPrefix = t.category.parent.name;
         groupColor = t.category.parent.color || groupColor;
+        groupLimit = t.category.parent.limitPercentage || 0;
       } else {
         groupId = t.category.id;
         groupPrefix = t.category.name;
         groupColor = t.category.color || groupColor;
+        groupLimit = t.category.limitPercentage || 0;
       }
     }
 
     if (!expenseMap[groupId]) {
-      expenseMap[groupId] = { id: groupId, name: groupPrefix, color: groupColor, amount: 0 };
+      expenseMap[groupId] = { id: groupId, name: groupPrefix, color: groupColor, amount: 0, limitPercentage: groupLimit };
     }
     expenseMap[groupId].amount += t.amount;
   });
@@ -146,12 +149,20 @@ export async function getDashboardMetrics(month?: number, year?: number) {
   const allAccounts = await prisma.account.findMany();
   const totalBalance = allAccounts.reduce((acc, a) => acc + a.balance, 0);
 
+  // --- Savings Boxes Data ---
+  const savingsBoxes = await prisma.savingsBox.findMany({
+    orderBy: { createdAt: 'asc' }
+  });
+  const savingsTotalBalance = savingsBoxes.reduce((acc, b) => acc + b.balance, 0);
+
   return {
     totalBalance,
     totalIncome,
     totalExpense,
     expensesByCategory,
     transactions: transactions.slice(0, 10), // últimas 10 transações do período
+    savingsTotalBalance,
+    savingsBoxes
   };
 }
 
