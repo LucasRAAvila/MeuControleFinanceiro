@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ThemeToggle from './ThemeToggle';
 
 export default function Sidebar() {
   return (
@@ -19,6 +20,15 @@ export default function Sidebar() {
           whiteSpace: 'nowrap'
         }} className="sidebar-link">
           Início
+        </Link>
+        <Link href="/caixinhas" style={{
+          padding: '0.75rem 1rem',
+          borderRadius: 'var(--radius-md)',
+          transition: 'background-color 0.2s',
+          fontWeight: 500,
+          whiteSpace: 'nowrap'
+        }} className="sidebar-link">
+          Minhas Caixinhas
         </Link>
         <Link href="/carteiras" style={{
           padding: '0.75rem 1rem',
@@ -48,6 +58,10 @@ export default function Sidebar() {
           Categorias
         </Link>
       </nav>
+
+      <div style={{ marginTop: 'auto', paddingTop: '1rem', borderTop: '1px solid var(--border)' }}>
+        <ThemeToggle />
+      </div>
     </aside>
   );
 }

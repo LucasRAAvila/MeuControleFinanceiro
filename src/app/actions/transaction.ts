@@ -68,6 +68,7 @@ export async function createTransaction(data: { amount: number; description: str
   }
 
   revalidatePath('/');
+  revalidatePath('/caixinhas');
   return createdTransactions[0];
 }
 
@@ -182,6 +183,7 @@ export async function deleteTransaction(id: string) {
 
   const deleted = await prisma.transaction.delete({ where: { id } });
   revalidatePath('/');
+  revalidatePath('/caixinhas');
   return deleted;
 }
 
@@ -216,5 +218,6 @@ export async function updateTransaction(id: string, data: { amount?: number; des
   });
 
   revalidatePath('/');
+  revalidatePath('/caixinhas');
   return updated;
 }

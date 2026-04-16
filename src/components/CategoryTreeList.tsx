@@ -3,7 +3,15 @@
 import { useState } from 'react';
 import { deleteCategory } from '@/app/actions/category';
 
-function CategoryNode({ category, isChild = false }: { category: any, isChild?: boolean }) {
+function CategoryNode({ 
+  category, 
+  isChild = false, 
+  onEdit 
+}: { 
+  category: any, 
+  isChild?: boolean,
+  onEdit: (cat: any) => void
+}) {
   const [isDeleting, setIsDeleting] = useState(false);
 
   async function handleDelete() {
@@ -34,19 +42,34 @@ function CategoryNode({ category, isChild = false }: { category: any, isChild?: 
         )}
         <span style={{ fontWeight: isChild ? 400 : 600 }}>{category.name}</span>
       </div>
-      <button 
-        onClick={handleDelete}
-        disabled={isDeleting}
-        style={{ color: 'var(--danger)', opacity: isDeleting ? 0.5 : 1, padding: '0.25rem' }}
-        title="Excluir"
-      >
-        🗑️
-      </button>
+      <div style={{ display: 'flex', gap: '0.5rem' }}>
+        <button 
+          onClick={() => onEdit(category)}
+          style={{ padding: '0.25rem', opacity: 0.7, cursor: 'pointer' }}
+          title="Editar"
+        >
+          ✏️
+        </button>
+        <button 
+          onClick={handleDelete}
+          disabled={isDeleting}
+          style={{ color: 'var(--danger)', opacity: isDeleting ? 0.5 : 1, padding: '0.25rem' }}
+          title="Excluir"
+        >
+          🗑️
+        </button>
+      </div>
     </div>
   );
 }
 
-export default function CategoryTreeList({ groups }: { groups: any[] }) {
+export default function CategoryTreeList({ 
+  groups, 
+  onEdit 
+}: { 
+  groups: any[], 
+  onEdit: (cat: any) => void 
+}) {
   if (groups.length === 0) {
     return (
       <div className="card" style={{ textAlign: 'center', padding: '2rem' }}>
@@ -56,12 +79,12 @@ export default function CategoryTreeList({ groups }: { groups: any[] }) {
   }
 
   return (
-    <div className="card" style={{ padding: '0', overflow: 'hidden' }}>
+    <div className="card" style={{ padding: '0', overflow: 'hidden', marginTop: '1rem' }}>
       {groups.map((g) => (
         <div key={g.id}>
-          <CategoryNode category={g} />
+          <CategoryNode category={g} onEdit={onEdit} />
           {g.children && g.children.map((child: any) => (
-            <CategoryNode key={child.id} category={child} isChild={true} />
+            <CategoryNode key={child.id} category={child} isChild={true} onEdit={onEdit} />
           ))}
         </div>
       ))}

@@ -1,6 +1,5 @@
 import { getCategoryTree } from '@/app/actions/category';
-import CategoryForm from '@/components/CategoryForm';
-import CategoryTreeList from '@/components/CategoryTreeList';
+import CategoryManager from '@/components/CategoryManager';
 
 export default async function CategoriasPage() {
   const groups = await getCategoryTree();
@@ -16,10 +15,7 @@ export default async function CategoriasPage() {
         </p>
       </header>
 
-      <CategoryForm groups={groups} />
-
-      <h2 style={{ fontSize: '1.25rem', fontWeight: 600, marginTop: '3rem', marginBottom: '1rem' }}>Sua Árvore de Custos</h2>
-      <CategoryTreeList groups={groups} />
+      <CategoryManager groups={groups} />
     </main>
   );
 }

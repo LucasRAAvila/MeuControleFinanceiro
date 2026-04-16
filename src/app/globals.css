@@ -22,24 +22,22 @@
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #09090b; /* Zinc 950 */
-    --surface: #18181b; /* Zinc 900 */
-    --surface-hover: #27272a;
-    --border: #27272a;
-    --foreground: #fafafa;
-    --foreground-muted: #a1a1aa;
-    
-    --primary: #818cf8;
-    --primary-hover: #6366f1;
-    --success: #10b981; /* Emerald 500 */
-    --danger: #ef4444; /* Red 500 */
-    
-    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
-    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.4);
-    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.5);
-  }
+.dark {
+  --background: #09090b; /* Zinc 950 */
+  --surface: #18181b; /* Zinc 900 */
+  --surface-hover: #27272a;
+  --border: #27272a;
+  --foreground: #fafafa;
+  --foreground-muted: #a1a1aa;
+  
+  --primary: #818cf8;
+  --primary-hover: #6366f1;
+  --success: #10b981; /* Emerald 500 */
+  --danger: #ef4444; /* Red 500 */
+  
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.5);
 }
 
 * {

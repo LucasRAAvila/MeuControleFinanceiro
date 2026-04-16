@@ -63,3 +63,17 @@ export async function deleteCategory(id: string) {
   revalidatePath('/categorias');
   return deleted;
 }
+
+export async function updateCategory(id: string, data: { name?: string; color?: string; limitPercentage?: number }) {
+  const updated = await prisma.category.update({
+    where: { id },
+    data: {
+      name: data.name,
+      color: data.color,
+      limitPercentage: data.limitPercentage
+    }
+  });
+  
+  revalidatePath('/categorias');
+  return updated;
+}

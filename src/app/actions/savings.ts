@@ -25,6 +25,7 @@ export async function createSavingsBox(name: string, color: string, target?: num
     }
   });
   revalidatePath('/');
+  revalidatePath('/caixinhas');
   return box;
 }
 
@@ -75,6 +76,7 @@ export async function addSavingsTransaction(
   });
 
   revalidatePath('/');
+  revalidatePath('/caixinhas');
   return transaction;
 }
 
@@ -84,5 +86,6 @@ export async function deleteSavingsBox(id: string) {
     where: { id }
   });
   revalidatePath('/');
+  revalidatePath('/caixinhas');
   return deleted;
 }
