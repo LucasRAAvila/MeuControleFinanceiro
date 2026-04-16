@@ -8,6 +8,7 @@ import ExpensesSummary from '@/components/ExpensesSummary';
 
 import { getCategoryTree } from './actions/category';
 
+// Trigger deploy
 export default async function Home(props: { searchParams: Promise<{ [key: string]: string | undefined }> }) {
   const searchParams = await props.searchParams;
   const monthParam = searchParams?.month;
