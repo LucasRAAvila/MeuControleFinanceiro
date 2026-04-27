@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { createFixedExpense } from '@/app/actions/fixedexpense';
 
+import QuantityInput from '@/components/QuantityInput';
+
 export default function FixedExpenseForm({ accounts, onSuccess }: { accounts: any[], onSuccess?: () => void }) {
   const [amount, setAmount] = useState('');
   const [description, setDescription] = useState('');
@@ -98,14 +100,12 @@ export default function FixedExpenseForm({ accounts, onSuccess }: { accounts: an
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flex: 1, minWidth: '150px' }}>
-          <label style={{ fontSize: '0.875rem', color: 'var(--foreground-muted)' }}>Vigência (Meses):</label>
-          <input 
-            type="number" 
-            min="1"
-            max="360"
-            value={months} 
-            onChange={e => setMonths(parseInt(e.target.value) || 12)}
-            style={{ width: '80px', padding: '0.75rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--border)', background: 'var(--background)', color: 'var(--foreground)' }}
+          <QuantityInput 
+            label="Vigência (Meses)"
+            value={months}
+            onChange={setMonths}
+            min={1}
+            max={360}
           />
         </div>
       </div>

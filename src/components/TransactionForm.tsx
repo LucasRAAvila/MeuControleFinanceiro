@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react';
 import { createTransaction } from '@/app/actions/transaction';
 import AccountForm from '@/components/AccountForm';
 
+import QuantityInput from '@/components/QuantityInput';
+
 export default function TransactionForm({ accounts, categories }: { accounts: any[], categories: any[] }) {
   const [amount, setAmount] = useState('');
   const [description, setDescription] = useState('');
@@ -65,17 +67,13 @@ export default function TransactionForm({ accounts, categories }: { accounts: an
             />
           </div>
 
-          <div style={{ width: '100px', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-            <label style={{ fontSize: '0.75rem', color: 'var(--foreground-muted)', fontWeight: 500 }}>Parcelas</label>
-            <input 
-              type="number" 
-              min="1"
-              max="120"
-              placeholder="Parcelas"
-              value={installments} 
-              onChange={e => setInstallments(parseInt(e.target.value) || 1)}
-              style={{ width: '100%', padding: '0.75rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--border)', background: 'var(--background)', color: 'var(--foreground)' }}
-              title="Quantidade de parcelas"
+          <div style={{ width: '120px' }}>
+            <QuantityInput 
+              label="Parcelas"
+              value={installments}
+              onChange={setInstallments}
+              min={1}
+              max={120}
             />
           </div>
           
